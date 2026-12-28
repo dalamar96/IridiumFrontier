@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IridiumFrontier.Core\IridiumFrontier.Core.csproj" />
+    <ProjectReference Include="..\..\src\IridiumFrontier.Engine\IridiumFrontier.Engine.csproj" />
+    <ProjectReference Include="..\..\src\IridiumFrontier.Players\IridiumFrontier.Players.csproj" />
+  </ItemGroup>
+</Project>

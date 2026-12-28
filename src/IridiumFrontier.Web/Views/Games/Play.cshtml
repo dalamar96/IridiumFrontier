@@ -1,0 +1,41 @@
+@model GameHeader
+@{ ViewData["Title"] = Model.Name; }
+<div id="game" data-id="@Model.Id">
+    @Html.AntiForgeryToken()
+    <section class="hud" aria-label="Colony status">
+        <div class="hud-title"><h1>@Model.Name</h1><span class="muted">seed @Model.Seed</span></div>
+        <dl id="hud-stats"></dl>
+    </section>
+    <p id="banner" class="banner" role="status" aria-live="polite">Loading…</p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="results" class="panel" hidden aria-label="Final results"></section>
+
+    <div class="play-grid">
+        <section class="panel board-panel" aria-label="Colony map">
+            <div id="board" role="grid" aria-label="Colony parcels; use arrow keys to move"></div>
+            <ul class="legend" id="board-legend"></ul>
+        </section>
+        <div class="side">
+            <section class="panel" id="inspector" aria-label="Parcel inspector"></section>
+            <section class="panel" id="controls" aria-label="Your decisions"></section>
+        </div>
+    </div>
+
+    <div class="lower-grid">
+        <section class="panel" aria-label="Enterprises"><h2>Enterprises</h2><div id="players"></div></section>
+        <section class="panel" aria-label="Event log"><h2>Event log</h2><ol id="events" class="log"></ol></section>
+        <section class="panel" aria-label="Reference price history"><h2>Reference prices</h2><div id="price-chart"></div></section>
+        <section class="panel" aria-label="Your balance history"><h2 id="wealth-title">Your balance</h2><div id="wealth-chart"></div>
+            <p><a class="button" href="/api/games/@Model.Id/export">Download CSV</a>
+               <a class="button" href="/api/games/@Model.Id/export?format=json">Download JSON</a>
+               <button type="button" class="button" id="verify-replay">Verify replay</button>
+               <span id="replay-result" role="status"></span></p>
+        </section>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/charts.js" asp-append-version="true"></script>
+    <script src="~/js/play.js" asp-append-version="true"></script>
+}

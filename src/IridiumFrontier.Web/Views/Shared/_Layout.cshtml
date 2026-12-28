@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Iridium Frontier</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="masthead">
+        <a class="brand" href="/">Iridium <span>Frontier</span></a>
+        <nav aria-label="Main">
+            <a href="/">Colonies</a>
+            <a href="/games/new">New colony</a>
+            <a href="/research">Research</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

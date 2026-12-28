@@ -1,0 +1,82 @@
+@model NewGameModel
+@{
+    ViewData["Title"] = "New colony";
+    var options = new (string Value, string Label, bool NeedsModel)[]
+    {
+        ("human", "Human", false), ("balanced", "Balanced", false), ("industrialist", "Industrialist", false),
+        ("conservative", "Conservative", false), ("random", "Random baseline", false),
+        ("llm", "Local model (LLM)", true), ("hybrid", "Hybrid (strategy + model)", true),
+    };
+}
+<div class="page">
+    <h1>Found a new colony</h1>
+    <form method="post" action="/games" id="new-game">
+        @Html.AntiForgeryToken()
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="error" role="alert">
+                <ul>
+                    @foreach (var problem in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@problem.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+        <div class="fields">
+            <label>Colony name<input name="Name" maxlength="60" value="@Model.Form.Name" placeholder="optional" /></label>
+            <label>Seed<input name="Seed" inputmode="numeric" maxlength="20" value="@Model.Form.Seed" placeholder="random" /></label>
+            <label>Players
+                <select name="PlayerCount" id="player-count">
+                    @for (var n = 2; n <= 8; n++)
+                    {
+                        <option value="@n" selected="@(n == Model.Form.PlayerCount)">@n</option>
+                    }
+                </select>
+            </label>
+            <label>Rounds<input type="number" name="Rounds" min="8" max="60" value="@Model.Form.Rounds" required /></label>
+        </div>
+        <table class="data seats">
+            <thead><tr><th>Seat</th><th>Name</th><th>Controller</th></tr></thead>
+            <tbody>
+                @for (var i = 0; i < Model.Form.Seats.Count; i++)
+                {
+                    var seat = Model.Form.Seats[i];
+                    <tr data-seat="@i">
+                        <td><span class="seat-chip seat-@i">@(i + 1)</span></td>
+                        <td><input name="Seats[@i].Name" value="@seat.Name" maxlength="32" aria-label="Seat @(i + 1) name" /></td>
+                        <td>
+                            <select name="Seats[@i].Controller" aria-label="Seat @(i + 1) controller">
+                                @foreach (var option in options)
+                                {
+                                    <option value="@option.Value" selected="@(option.Value == seat.Controller)"
+                                            disabled="@(option.NeedsModel && !Model.InferenceEnabled)">@option.Label</option>
+                                }
+                            </select>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="muted">At most one human. With no human you watch as an observer.</p>
+        @if (Model.InferenceEnabled)
+        {
+            <fieldset id="ai-settings">
+                <legend>Local model</legend>
+                <label class="check"><input type="checkbox" name="PauseOnModelFailure" value="true" /> Pause instead of using a deterministic fallback when the model fails</label>
+                <label class="check"><input type="checkbox" name="Learn" value="true" checked="@Model.Form.Learn" /> Let model players learn from past games</label>
+                <input type="hidden" name="Learn" value="false" />
+                <button type="button" class="button" id="test-model">Test model connection</button>
+                <span id="model-result" role="status"></span>
+            </fieldset>
+        }
+        else
+        {
+            <p class="muted">Model controllers are off. See the README to enable local inference; the other controllers need no model.</p>
+        }
+        <button class="button primary" type="submit">Land the settlers</button>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/newgame.js" asp-append-version="true"></script>
+}

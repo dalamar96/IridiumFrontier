@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\IridiumFrontier.Core\IridiumFrontier.Core.csproj" />
+    <ProjectReference Include="..\IridiumFrontier.Engine\IridiumFrontier.Engine.csproj" />
+    <ProjectReference Include="..\IridiumFrontier.Players\IridiumFrontier.Players.csproj" />
+    <ProjectReference Include="..\IridiumFrontier.AI\IridiumFrontier.AI.csproj" />
+    <ProjectReference Include="..\IridiumFrontier.Data\IridiumFrontier.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+</Project>

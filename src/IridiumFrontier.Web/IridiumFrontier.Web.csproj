@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\IridiumFrontier.Application\IridiumFrontier.Application.csproj" />
+  </ItemGroup>
+
+  <!-- Machine settings stay with the project: never copied to test, build or publish output. -->
+  <ItemGroup>
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

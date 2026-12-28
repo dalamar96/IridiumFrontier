@@ -1,0 +1,18 @@
+bin/
+obj/
+.vs/
+*.user
+# runtime data, generated exports, logs and secrets
+/Data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+publish/
+appsettings.Local.json
+secrets.json
+.env
+TestResults/
+
+# local build spec, not published
+IridiumFrontier_Codex_Implementation.md

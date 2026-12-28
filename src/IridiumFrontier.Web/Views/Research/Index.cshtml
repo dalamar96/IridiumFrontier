@@ -1,0 +1,69 @@
+@model ResearchModel
+@{ ViewData["Title"] = "Research"; }
+<div class="page">
+    <h1>Research</h1>
+    <h2>Experiments</h2>
+    @if (Model.Experiments.Count == 0)
+    {
+        <p class="muted">No batch runs yet. Use the simulator's <code>batch</code> command.</p>
+    }
+    else
+    {
+        <table class="data">
+            <thead><tr><th>Experiment</th><th>Started (UTC)</th><th>Status</th><th>Runs</th><th>Collapsed</th></tr></thead>
+            <tbody>
+                @foreach (var e in Model.Experiments)
+                {
+                    <tr><td><code>@e.Id[..8]</code></td><td>@e.CreatedUtc.ToString("yyyy-MM-dd HH:mm")</td><td>@e.Status</td><td>@e.Runs</td><td>@e.Collapsed</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+    <h2>What the model has learned</h2>
+    @if (Model.Lessons.Count == 0)
+    {
+        <p class="muted">No lessons yet. One or more are written when a game with a model player finishes.</p>
+    }
+    else
+    {
+        <p class="muted">"Average" compares the scores of games that used a lesson with the other players (100 is average).</p>
+        <table class="data">
+            <thead><tr><th>#</th><th>Lesson</th><th>When</th><th>Model</th><th>Used</th><th>Average</th><th>State</th></tr></thead>
+            <tbody>
+                @foreach (var lesson in Model.Lessons)
+                {
+                    <tr>
+                        <td>@lesson.Id</td><td>@lesson.Text</td><td>@lesson.Phase</td><td class="muted">@lesson.Model</td>
+                        <td>@lesson.Uses</td><td>@(lesson.AverageScore is { } a ? a.ToString("F0") : "-")</td>
+                        <td>@(lesson.Retired ? "Retired" : "Active")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    <h2>Finished games (latest 100)</h2>
+    @if (Model.Runs.Count == 0)
+    {
+        <p class="muted">No finished games yet.</p>
+    }
+    else
+    {
+        <table class="data">
+            <thead><tr><th>Game</th><th>Outcome</th><th>Seed</th><th>Rounds</th><th>Health</th><th>Controllers</th><th>Top score</th><th>Shortages</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var run in Model.Runs)
+                {
+                    <tr>
+                        <td><a href="/games/@run.Id">@run.Name</a></td>
+                        <td><span class="status status-@run.Status.ToLowerInvariant()">@run.Status</span></td>
+                        <td>@run.Seed</td><td>@run.Rounds</td><td>@run.Health</td>
+                        <td class="muted">@run.Controllers</td>
+                        <td>@run.LeaderScore <span class="muted">@run.Leader</span></td>
+                        <td>@run.Shortages</td>
+                        <td><a class="button" href="/api/games/@run.Id/export">CSV</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

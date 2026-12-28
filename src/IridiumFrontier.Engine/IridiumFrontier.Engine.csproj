@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="IridiumFrontier.Engine.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IridiumFrontier.Core\IridiumFrontier.Core.csproj" />
+  </ItemGroup>
+</Project>

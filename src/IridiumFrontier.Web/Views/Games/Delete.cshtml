@@ -1,0 +1,11 @@
+@model GameHeader
+@{ ViewData["Title"] = "Delete colony"; }
+<div class="page narrow">
+    <h1>Delete “@Model.Name”?</h1>
+    <p>Round @Model.Round of @Model.RoundLimit, seed @Model.Seed. Its snapshots and history are removed permanently.</p>
+    <form method="post" action="/games/@Model.Id/delete">
+        @Html.AntiForgeryToken()
+        <button class="button danger" type="submit">Delete permanently</button>
+        <a class="button" href="/">Keep it</a>
+    </form>
+</div>
